@@ -1,0 +1,93 @@
+========================================
+  QuizSys - Quick Start Guide
+  MySQL Port: 3307
+========================================
+
+STEP 1: START XAMPP MYSQL
+--------------------------
+1. Open XAMPP Control Panel
+2. Click [START] button next to MySQL
+3. Wait until it shows "Running" in green
+4. Verify port 3307 is shown
+
+STEP 2: ACCESS THE APPLICATION
+-------------------------------
+Open your browser and go to:
+
+http://localhost/quiz_system/check_connection.php
+
+This will test your database connection.
+
+STEP 3: RUN DATABASE SETUP
+---------------------------
+If connection is successful, go to:
+
+http://localhost/quiz_system/setup_database.php
+
+Click "Start Database Setup" button.
+
+STEP 4: LOGIN
+-------------
+After setup completes, go to:
+
+http://localhost/quiz_system/auth/login.php
+
+Use these credentials:
+
+Admin:
+  Email: admin@wolda.edu
+  Password: admin123
+
+Teacher:
+  Email: teacher@wolda.edu
+  Password: admin123
+
+Student:
+  Email: student@wolda.edu
+  Password: admin123
+
+========================================
+TROUBLESHOOTING
+========================================
+
+Problem: MySQL won't start
+Solution:
+  1. Check if port 3307 is in use:
+     Open CMD and run: netstat -ano | findstr :3307
+  2. If in use, change port in XAMPP:
+     Config → my.ini → change port=3307 to port=3306
+  3. Update config/db.php with new port
+
+Problem: Connection refused
+Solution:
+  1. Make sure MySQL is running (green in XAMPP)
+  2. Run: FIX_MYSQL.bat
+  3. Check MySQL error log:
+     C:\xampp\mysql\data\mysql_error.log
+
+Problem: Database not found
+Solution:
+  1. Run setup_database.php again
+  2. Or create manually in phpMyAdmin:
+     http://localhost:3307/phpmyadmin
+
+========================================
+IMPORTANT FILES
+========================================
+
+config/db.php - Database connection settings
+setup_database.php - First-time database setup
+check_connection.php - Connection diagnostic tool
+FIX_MYSQL.bat - MySQL troubleshooting tool
+
+========================================
+SUPPORT
+========================================
+
+If you still have issues:
+1. Check XAMPP logs
+2. Run check_connection.php
+3. Run FIX_MYSQL.bat
+4. Verify port 3307 in XAMPP Config
+
+========================================

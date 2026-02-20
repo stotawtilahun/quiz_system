@@ -1,0 +1,182 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║         QuizSys - XAMPP Installation Checklist                 ║
+║         Wolda University Examination System                    ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 STEP-BY-STEP INSTALLATION GUIDE
+═══════════════════════════════════════════════════════════════
+
+STEP 1: INSTALL XAMPP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Download XAMPP from: https://www.apachefriends.org/
+☐ Install XAMPP to: C:\xampp\
+☐ Complete installation wizard
+
+
+STEP 2: CONFIGURE XAMPP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Open XAMPP Control Panel (C:\xampp\xampp-control.exe)
+☐ Click "Config" button next to MySQL
+☐ Select "my.ini"
+☐ Find line: port=3306
+☐ Change to: port=3037 (or keep 3306 if you prefer)
+☐ Save file
+☐ Close notepad
+
+
+STEP 3: START SERVICES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ In XAMPP Control Panel, click START next to Apache
+☐ Wait for Apache to show GREEN status
+☐ Click START next to MySQL
+☐ Wait for MySQL to show GREEN status
+☐ Both services should now be running (green)
+
+
+STEP 4: PLACE PROJECT FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Copy entire project folder to: C:\xampp\htdocs\
+☐ Rename folder to: quiz_system
+☐ Final path should be: C:\xampp\htdocs\quiz_system\
+
+
+STEP 5: TEST CONNECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Open browser (Chrome, Firefox, or Edge)
+☐ Go to: http://localhost:3037/quiz_system/check_connection.php
+   (or http://localhost/quiz_system/check_connection.php if using port 3306)
+☐ Check if all tests pass
+☐ Note the working port number
+
+
+STEP 6: RUN DATABASE SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Go to: http://localhost:3037/quiz_system/setup_database.php
+☐ Click "Start Database Setup" button
+☐ Wait for setup to complete (10-30 seconds)
+☐ Verify success message appears
+☐ Note the default login credentials
+
+
+STEP 7: ACCESS APPLICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Go to: http://localhost:3037/quiz_system/auth/login.php
+☐ Login with default credentials:
+   Email: student@wolda.edu
+   Password: admin123
+☐ Verify dashboard loads correctly
+
+
+STEP 8: SECURITY (IMPORTANT!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Delete or rename: setup_database.php
+☐ Delete or rename: check_connection.php
+☐ Change default passwords for all accounts
+☐ Update admin email address
+
+
+═══════════════════════════════════════════════════════════════
+🔧 TROUBLESHOOTING COMMON ISSUES
+═══════════════════════════════════════════════════════════════
+
+ISSUE: "Connection refused" error
+SOLUTION:
+  1. Check if MySQL is running in XAMPP (should be green)
+  2. Verify port number in XAMPP matches config/db.php
+  3. Try restarting MySQL service
+  4. Run check_connection.php to diagnose
+
+ISSUE: "Database not found"
+SOLUTION:
+  1. Run setup_database.pRTANT!)
+═══════════════════════════════════════════════════════════════
+
+□ Delete or rename setup_database.php
+□ Change admin password
+□ Change teacher password
+□ Change student password
+□ Review config/db.php for security
+□ Set proper folder permissions on uploads/
+
+═══════════════════════════════════════════════════════════════
+
+📊 STEP 7: VERIFY DATABASE
+═══════════════════════════════════════════════════════════════
+
+□ Open: http://localhost:3037/phpmyadmin
+□ Select "quiz_system" database
+□ Verify these tables exist:
+   □ users
+   □ quizzes
+   □ questions
+   □ results
+   □ assignments
+   □ submissions
+   □ discussions
+   □ discussion_replies
+   □ study_materials
+   □ certificates
+   □ notifications
+   □ activity_log
+   □ settings
+   □ courses
+   □ course_enrollments
+
+═══════════════════════════════════════════════════════════════
+
+🎯 STEP 8: TEST ALL FEATURES
+═══════════════════════════════════════════════════════════════
+
+STUDENT FEATURES:
+□ View available quizzes
+□ Take a quiz
+□ Submit quiz answers
+□ View quiz results
+□ View progress page
+□ Access study materials
+□ Post in discussion forum
+□ View certificates
+□ Submit assignment
+
+TEACHER FEATURES:
+□ Create new quiz
+□ Add questions to quiz
+□ View all quizzes
+□ Edit quiz
+□ Delete quiz
+□ View student results
+□ Create assignment
+□ View submissions
+□ Grade assignments
+
+═══════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+IF SETUP FAILS:
+□ Check XAMPP services are running (green status)
+□ Verify MySQL port is 3037
+□ Check database_setup.sql file exists
+□ Try accessing phpMyAdmin
+□ Check XAMPP error logs
+□ Restart XAMPP services
+□ Run setup again
+
+IF LOGIN FAILS:
+□ Verify database was created
+□ Check users table has data
+□ Clear browser cache
+□ Try different browser
+□ Check config/db.php settings
+
+IF PAGES DON'T LOAD:
+□ Check Apache is running
+□ Verify file paths are correct
+□ Check PHP error logs
+□ Enable error display in php.ini
+□ Check .htaccess file (if exists)
+
+════════════════════════════════════════════════════

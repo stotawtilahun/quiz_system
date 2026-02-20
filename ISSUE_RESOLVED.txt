@@ -1,0 +1,66 @@
+✅ ADD QUESTIONS ISSUE - RESOLVED
+=====================================
+
+PROBLEM:
+--------
+The "Add Question" button in teacher/add_questions.php was not working.
+Error: "Unknown column 'options_json' in 'field list'"
+
+ROOT CAUSE:
+-----------
+The questions table was missing the 'options_json' column which is required
+to store question options as JSON arrays (e.g., ["Option 1", "Option 2", ...])
+
+SOLUTION APPLIED:
+-----------------
+1. Added 'options_json' column (JSON type) to questions table
+2. Changed option_a/b/c/d from VARCHAR(255) to TEXT (supports longer text)
+3. Made all option columns nullable
+4. Updated config/db.php to include options_json in CREATE TABLE statement
+5. Tested question insertion - working perfectly!
+
+DATABASE CHANGES:
+-----------------
+ALTER TABLE questions ADD COLUMN options_json JSON NULL AFTER option_d;
+ALTER TABLE questions MODIFY COLUMN option_a TEXT NULL;
+ALTER TABLE questions MODIFY COLUMN option_b TEXT NULL;
+ALTER TABLE questions MODIFY COLUMN option_c TEXT NULL;
+ALTER TABLE questions MODIFY COLUMN option_d TEXT NULL;
+
+VERIFICATION:
+-------------
+✅ Test question inserted successfully (ID: 3)
+✅ JSON options stored correctly: ["Paris","London","Berlin","Madrid"]
+✅ JSON is valid and parseable
+✅ All 4 question types supported
+
+WHAT'S WORKING NOW:
+-------------------
+✅ Multiple Choice Questions - unlimited options as JSON array
+✅ True/False Questions - simple yes/no format
+✅ Short Answer Questions - text-based answers
+✅ Fill in the Blank - completion questions
+
+FILES CLEANED UP:
+-----------------
+- test_question_insert.php (deleted)
+- ADD_COLUMNS.sql (deleted)
+- verify_fix_status.php (deleted)
+- test_insert_final.php (deleted)
+- check_questions_table.php (deleted)
+- apply_fix_now.php (deleted)
+- teacher/test_add_simple.php (deleted)
+
+FILES UPDATED:
+--------------
+- config/db.php (added options_json to CREATE TABLE)
+
+NEXT STEPS:
+-----------
+1. Go to: http://localhost/quiz_systemm/teacher/add_questions.php
+2. Select a quiz
+3. Add questions with any of the 4 types
+4. Questions will be stored with JSON options
+
+STATUS: ✅ FULLY RESOLVED
+Date: January 16, 2026

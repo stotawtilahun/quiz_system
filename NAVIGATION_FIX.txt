@@ -1,0 +1,16 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    NAVIGATION FIX - VIEW QUESTIONS                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+ISSUE: Clicking "View Questions" navigates to dashboard.php instead
+
+DIAGNOSIS:
+✓ File exists: teacher/view_questions.php (22,844 bytes)
+✓ Link in sidebar is correct: href="view_questions.php"
+✓ No JavaScript redirect found
+
+POSSIBLE CAUSES:
+
+1. Browser Cache Issue
+   - Clear browser cache (Ctrl + Shift + Delete)
+   - Hard re

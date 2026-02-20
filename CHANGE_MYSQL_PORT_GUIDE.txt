@@ -1,0 +1,60 @@
+========================================
+HOW TO CHANGE LARAGON MYSQL PORT TO 3307
+========================================
+
+METHOD 1: Using Laragon Menu
+-----------------------------
+1. Open Laragon application
+2. Click "Stop All" to stop all services
+3. Right-click on Laragon tray icon (bottom right of screen)
+4. Go to: MySQL > my.ini
+5. Find this line:
+   port=3306
+6. Change it to:
+   port=3307
+7. Save the file (Ctrl+S)
+8. Close the file
+9. In Laragon, click "Start All"
+10. Wait for MySQL to turn green
+
+METHOD 2: Manual File Edit
+---------------------------
+1. Open Laragon
+2. Click "Stop All"
+3. Open this file in Notepad:
+   C:\laragon\bin\mysql\mysql-8.x.x\my.ini
+   (Replace mysql-8.x.x with your actual MySQL version folder)
+4. Find the [mysqld] section
+5. Find or add this line:
+   port=3307
+6. Save the file
+7. Go back to Laragon
+8. Click "Start All"
+
+METHOD 3: Check Current Port
+-----------------------------
+If you're not sure what port MySQL is using:
+1. Open Laragon
+2. Click "Menu" button
+3. Click "MySQL" > "my.ini"
+4. Look for "port=" line
+5. That's your current port
+
+AFTER CHANGING PORT:
+--------------------
+1. Make sure MySQL starts successfully (green in Laragon)
+2. Update your code to use port 3307
+3. Test connection by visiting:
+   http://localhost/quiz_system/test_connection_now.php
+
+TROUBLESHOOTING:
+----------------
+- If MySQL won't start after changing port, change it back to 3306
+- Check if another program is using port 3307:
+  Open Command Prompt and run: netstat -ano | findstr :3307
+- If port 3307 is in use, either:
+  a) Stop that program
+  b) Use a different port (like 3308)
+  c) Keep MySQL on port 3306 and update your code instead
+
+========================================

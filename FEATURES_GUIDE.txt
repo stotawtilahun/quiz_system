@@ -1,0 +1,72 @@
+╔═══════════════════════════════════════════════════════════════╗
+║           NEW QUESTION TYPES - FEATURES GUIDE                 ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🎯 OVERVIEW:
+Your quiz system now supports 4 different question types with dynamic
+options stored as JSON arrays (not limited to A, B, C, D anymore!)
+
+
+📝 1. MULTIPLE CHOICE (Dynamic Options)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Add 2-10 options (or more!)
+✓ Click "Add Option" button to add more choices
+✓ Remove options with the X button
+✓ Options stored as JSON array: ["Option 1", "Option 2", ...]
+✓ Select correct answer from dropdown
+
+Example:
+Question: "What is the capital of France?"
+Options:
+  1. Paris
+  2. London
+  3. Berlin
+  4. Madrid
+  5. Rome (you can add more!)
+Correct: Option 1
+
+
+✓✗ 2. TRUE/FALSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Simple True or False questions
+✓ Just select the correct answer
+✓ Perfect for fact-checking questions
+
+Example:
+Question: "The Earth is flat."
+Answer: False
+
+
+✍️ 3. SHORT ANSWER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Students type their answer
+✓ Case-insensitive matching
+✓ Great for one-word or short phrase answers
+
+Example:
+Question: "What is the largest planet in our solar system?"
+Correct Answer: Jupiter
+
+
+📋 4. FILL IN THE BLANK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Students complete the sentence
+✓ Use _____ or [blank] in your question
+✓ Case-insensitive matching
+
+Example:
+Question: "The _____ is the powerhouse of the cell."
+Correct Answer: mitochondria
+
+
+🎨 USER INTERFACE FEATURES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TEACHER SIDE (Add Questions):
+✓ Beautiful card-based type selector
+✓ Click on question type card to select
+✓ Dynamic form changes based on selected type
+✓ "Add Option" button for multiple choice
+✓ Remove option button (X) for each option
+✓ Options automatically numbered (1, 2, 3...)
+✓ Correct answer dropdown

@@ -1,0 +1,336 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         VISUAL FLOW DIAGRAM                                  ║
+║              Options as Array + Type Column Implementation                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          STEP 1: RUN MIGRATION                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Browser: http://localhost/quiz_systemm/update_questions_table.php
+    
+    ┌─────────────────────────────────────────┐
+    │   🔧 Database Migration                 │
+    │   Update Questions Table Structure      │
+    │                                         │
+    │   ⚠️ Important: Read Before Proceeding │
+    │                                         │
+    │   What This Migration Does:             │
+    │   ✓ Adds options_json column (JSON)    │
+    │   ✓ Adds question_type column (ENUM)   │
+    │   ✓ Adds points column (INT)           │
+    │   ✓ Converts existing data             │
+    │                                         │
+    │   Current Database Status:              │
+    │   Existing Questions: 10                │
+    │   Existing Quizzes: 3                   │
+    │   Status: ✅ Connected                  │
+    │                                         │
+    │      [🚀 Start Migration]               │
+    └─────────────────────────────────────────┘
+    
+    After clicking "Start Migration":
+    
+    ┌─────────────────────────────────────────┐
+    │   Migration Progress:                   │
+    │                                         │
+    │   ✅ Step 1: Checking table structure  │
+    │   ✅ Step 2: Backing up data           │
+    │   ✅ Step 3: Adding new columns        │
+    │   ✅ Step 4: Migrating existing data   │
+    │   ✅ Step 5: Verification complete     │
+    │                                         │
+    │   ✅ Migration Complete!                │
+    │                                         │
+    │   [📝 Add Questions] [🏠 Dashboard]    │
+    └─────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                    STEP 2: ADD MULTIPLE CHOICE QUESTION                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Browser: http://localhost/quiz_systemm/teacher/add_questions.php
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  ➕ Add Questions                                                       │
+    │  Create different types of questions for your quiz                      │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │  📝 Select Quiz                                                         │
+    │  [ID: 1 - General Knowledge Quiz        ▼]                             │
+    │                                                                         │
+    │  📝 Question Type                                                       │
+    │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                 │
+    │  │    📝    │ │   ✓✗     │ │   ✍️     │ │   📋     │                 │
+    │  │ Multiple │ │   True/  │ │  Short   │ │   Fill   │                 │
+    │  │  Choice  │ │  False   │ │  Answer  │ │  in Blank│                 │
+    │  └──────────┘ └──────────┘ └──────────┘ └──────────┘                 │
+    │      ↑ SELECTED                                                        │
+    │                                                                         │
+    │  ❓ Question                                                            │
+    │  [What is the capital of France?                                     ] │
+    │                                                                         │
+    │  📝 Options                                                             │
+    │  ┌───────────────────────────────────────────────────────────────────┐ │
+    │  │ [1] [Paris                                              ] [×]     │ │
+    │  │ [2] [London                                             ] [×]     │ │
+    │  │ [3] [Berlin                                             ] [×]     │ │
+    │  │ [4] [Madrid                                             ] [×]     │ │
+    │  │ [5] [Rome                                               ] [×]     │ │
+    │  │                                                                   │ │
+    │  │ [+ Add Option]  ← Click to add more!                              │ │
+    │  └───────────────────────────────────────────────────────────────────┘ │
+    │                                                                         │
+    │  ✅ Correct Answer                                                      │
+    │  [Option 1 ▼]  (Paris)                                                 │
+    │                                                                         │
+    │  [➕ Add Question]                                                      │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    When you click "Add Question", PHP code executes:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ PHP Code (teacher/add_questions.php):                                  │
+    │                                                                         │
+    │ $options = [];                                                          │
+    │ foreach ($_POST['options'] as $option) {                                │
+    │     $options[] = trim($option);                                         │
+    │ }                                                                       │
+    │ // $options = ["Paris", "London", "Berlin", "Madrid", "Rome"]          │
+    │                                                                         │
+    │ $options_json = json_encode($options);                                  │
+    │ // $options_json = '["Paris","London","Berlin","Madrid","Rome"]'       │
+    │                                                                         │
+    │ $stmt = $conn->prepare(                                                 │
+    │     "INSERT INTO questions                                              │
+    │     (quiz_id, question, question_type, options_json, correct_option)    │
+    │     VALUES (?, ?, 'multiple_choice', ?, ?)"                             │
+    │ );                                                                      │
+    │ $stmt->bind_param("isss", $quiz_id, $question, $options_json, 'A');    │
+    │ $stmt->execute();                                                       │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    Database Result:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ questions table:                                                        │
+    │                                                                         │
+    │ id: 1                                                                   │
+    │ quiz_id: 1                                                              │
+    │ question: "What is the capital of France?"                              │
+    │ question_type: "multiple_choice"  ← TYPE COLUMN                         │
+    │ options_json: ["Paris","London","Berlin","Madrid","Rome"]  ← ARRAY     │
+    │ correct_option: "A"                                                     │
+    │ points: 1                                                               │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      STEP 3: ADD TRUE/FALSE QUESTION                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Click on "True/False" type card:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  📝 Question Type                                                       │
+    │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                 │
+    │  │    📝    │ │   ✓✗     │ │   ✍️     │ │   📋     │                 │
+    │  │ Multiple │ │   True/  │ │  Short   │ │   Fill   │                 │
+    │  │  Choice  │ │  False   │ │  Answer  │ │  in Blank│                 │
+    │  └──────────┘ └──────────┘ └──────────┘ └──────────┘                 │
+    │                    ↑ SELECTED                                          │
+    │                                                                         │
+    │  ❓ Question                                                            │
+    │  [The Earth is flat.                                                 ] │
+    │                                                                         │
+    │  ✅ Correct Answer                                                      │
+    │  ○ True    ● False  ← Selected                                         │
+    │                                                                         │
+    │  [➕ Add Question]                                                      │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    Database stores:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ id: 2                                                                   │
+    │ quiz_id: 1                                                              │
+    │ question: "The Earth is flat."                                          │
+    │ question_type: "true_false"  ← TYPE COLUMN                              │
+    │ option_a: "True"                                                        │
+    │ option_b: "False"                                                       │
+    │ correct_option: "B"                                                     │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                       STEP 4: VIEW ALL QUESTIONS                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Browser: http://localhost/quiz_systemm/teacher/view_questions.php
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  📝 View All Questions                                                  │
+    │  Manage questions from all quizzes                                      │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │  🔍 [Search questions...                    ] [➕ Add] [← Dashboard]   │
+    │                                                                         │
+    │  ┌───┬──────────────┬──────────────┬───────┬──────────┬────────┬─────┐│
+    │  │ID │ Question     │ Type         │ Quiz  │ Options  │Correct │Acts ││
+    │  ├───┼──────────────┼──────────────┼───────┼──────────┼────────┼─────┤│
+    │  │#1 │What is the...│📝 Multiple   │Gen... │5 options │   A    │✏️🗑️││
+    │  │   │              │   Choice     │       │          │        │     ││
+    │  ├───┼──────────────┼──────────────┼───────┼──────────┼────────┼─────┤│
+    │  │#2 │The Earth is..│✓✗ True/False │Gen... │True/False│   B    │✏️🗑️││
+    │  │   │              │              │       │          │        │     ││
+    │  ├───┼──────────────┼──────────────┼───────┼──────────┼────────┼─────┤│
+    │  │#3 │What is the...│✍️ Short      │Gen... │Text: Jup.│  Text  │✏️🗑️││
+    │  │   │              │   Answer     │       │          │        │     ││
+    │  └───┴──────────────┴──────────────┴───────┴──────────┴────────┴─────┘│
+    └─────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      STEP 5: STUDENT TAKES QUIZ                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Browser: http://localhost/quiz_systemm/student/take_quiz.php?id=1
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  📝 General Knowledge Quiz                              ⏱️ 1:30        │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │  Question 1: What is the capital of France?                             │
+    │  📝 Multiple Choice                                                     │
+    │                                                                         │
+    │  ○ A: Paris                                                             │
+    │  ○ B: London                                                            │
+    │  ○ C: Berlin                                                            │
+    │  ○ D: Madrid                                                            │
+    │  ○ E: Rome                                                              │
+    │                                                                         │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │  Question 2: The Earth is flat.                                         │
+    │  ✓✗ True/False                                                          │
+    │                                                                         │
+    │  ○ ✓ True                                                               │
+    │  ○ ✗ False                                                              │
+    │                                                                         │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │  Question 3: What is the largest planet?                                │
+    │  ✍️ Short Answer                                                        │
+    │                                                                         │
+    │  [Type your answer here...                                           ] │
+    │                                                                         │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │  [Submit Quiz]                                                          │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    PHP Code (student/take_quiz.php) renders questions:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ foreach ($questions as $q) {                                            │
+    │     $question_type = $q['question_type'];                               │
+    │     $options = json_decode($q['options_json'], true);                   │
+    │                                                                         │
+    │     if ($question_type === 'multiple_choice') {                         │
+    │         foreach ($options as $index => $option) {                       │
+    │             $letter = chr(65 + $index);  // A, B, C, D, E...           │
+    │             echo "<input type='radio' value='$letter'>";                │
+    │             echo "$letter: $option";                                    │
+    │         }                                                               │
+    │     }                                                                   │
+    │     elseif ($question_type === 'true_false') {                          │
+    │         echo "<input type='radio' value='A'> True";                     │
+    │         echo "<input type='radio' value='B'> False";                    │
+    │     }                                                                   │
+    │     elseif ($question_type === 'short_answer') {                        │
+    │         echo "<input type='text' name='q{$q['id']}'>";                  │
+    │     }                                                                   │
+    │ }                                                                       │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         STEP 6: GRADING                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    When student submits, PHP grades based on type:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ foreach ($questions as $q) {                                            │
+    │     $student_answer = $_POST['q' . $q['id']];                           │
+    │     $type = $q['question_type'];                                        │
+    │                                                                         │
+    │     if ($type === 'multiple_choice' || $type === 'true_false') {        │
+    │         // Compare with correct_option (A, B, C, D...)                  │
+    │         if ($student_answer === $q['correct_option']) {                 │
+    │             $score++;                                                   │
+    │         }                                                               │
+    │     }                                                                   │
+    │     elseif ($type === 'short_answer' || $type === 'fill_blank') {      │
+    │         // Compare with correct_text (case-insensitive)                 │
+    │         if (strcasecmp($student_answer, $q['correct_text']) === 0) {    │
+    │             $score++;                                                   │
+    │         }                                                               │
+    │     }                                                                   │
+    │ }                                                                       │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+    Result displayed:
+    
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                                                                         │
+    │                      Quiz Completed! 🎉                                 │
+    │                                                                         │
+    │                           2/3                                           │
+    │                          66.7%                                          │
+    │                                                                         │
+    │                      Good job! 😊                                       │
+    │                                                                         │
+    │                   [View All Results]                                    │
+    │                                                                         │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              KEY FEATURES                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ OPTIONS AS ARRAY FORMAT
+   - Stored as JSON: ["Option 1", "Option 2", "Option 3", ...]
+   - Not limited to 4 options
+   - Can have 2-10+ options
+   - Dynamic "Add Option" button
+
+✅ TYPE COLUMN
+   - Field: question_type (ENUM)
+   - Values: multiple_choice, true_false, short_answer, fill_blank
+   - Determines how question is displayed
+   - Determines how answer is graded
+
+✅ BACKWARD COMPATIBLE
+   - Old questions (option_a, option_b, option_c, option_d) still work
+   - Automatic fallback if options_json is null
+   - Gradual migration supported
+
+✅ FLEXIBLE & EXTENSIBLE
+   - Easy to add new question types
+   - Points field for weighted scoring
+   - JSON format allows complex data structures
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                           READY TO USE!                                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Everything is implemented and ready. Just run the migration:
+
+👉 http://localhost/quiz_systemm/update_questions_table.php
+
+Then start creating questions with unlimited options! 🚀
